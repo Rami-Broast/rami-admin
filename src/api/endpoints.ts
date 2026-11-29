@@ -442,6 +442,8 @@ export class Api {
     taxClass?: string;
     sortOrder?: number;
     isActive?: boolean;
+    /** Offer as a one-tap quick-add (drink/sauce) in the customer app cart. */
+    isUpsell?: boolean;
     imageUrl?: string;
   }): Promise<Product> {
     return this.http.request('/menu/products', { method: 'POST', body });
