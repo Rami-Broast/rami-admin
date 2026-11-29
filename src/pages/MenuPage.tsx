@@ -312,6 +312,7 @@ function ProductForm({
     deliveryUpliftPercent?: number | null;
     taxClass?: TaxClass;
     isActive?: boolean;
+    isUpsell?: boolean;
     imageUrl?: string;
   }) => Promise<void>;
   onDelete?: () => Promise<void>;
@@ -332,6 +333,7 @@ function ProductForm({
   );
   const [taxClass, setTaxClass] = useState<TaxClass>(product?.taxClass ?? 'STANDARD');
   const [isActive, setIsActive] = useState(product?.isActive ?? true);
+  const [isUpsell, setIsUpsell] = useState(product?.isUpsell ?? false);
   const [imageUrl, setImageUrl] = useState(product?.imageUrl ?? '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -351,6 +353,7 @@ function ProductForm({
         deliveryUpliftPercent: uplift.trim() === '' ? null : Number(uplift),
         taxClass,
         isActive,
+        isUpsell,
         imageUrl: imageUrl.trim() || undefined,
       });
     } catch (err) {
@@ -422,6 +425,19 @@ function ProductForm({
           />
         </FormRow>
       ) : null}
+      <FormRow label="One-tap add">
+        <input
+          type="checkbox"
+          checked={isUpsell}
+          onChange={(e) => setIsUpsell(e.target.checked)}
+          style={{ width: 'auto' }}
+        />
+        <p className="muted" style={{ margin: '4px 0 0', fontSize: 12 }}>
+          Offer this item as a one-tap &ldquo;add a drink / sauce&rdquo; suggestion in the customer
+          app&rsquo;s cart. Best for drinks, sauces and sides &mdash; an item that needs a size or a
+          required choice can&rsquo;t be added in one tap, so it won&rsquo;t appear there even if ticked.
+        </p>
+      </FormRow>
       {error ? <p style={{ color: 'var(--danger)' }}>{error}</p> : null}
       <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
         <button className="btn" disabled={busy || !name.trim() || !categoryId} style={{ flex: 1 }}>

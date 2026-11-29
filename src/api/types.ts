@@ -448,6 +448,13 @@ export interface Product {
   taxClass: TaxClass;
   sortOrder: number;
   isActive: boolean;
+  /**
+   * Marketing flag: offer this item as a one-tap "add a drink / sauce"
+   * suggestion in the customer app's cart. Off by default; set per product
+   * here. Items that need a size or a required choice can't be one-tap, so the
+   * customer app only surfaces flagged items that have neither.
+   */
+  isUpsell?: boolean;
   variants?: Variant[];
 }
 
